@@ -8,5 +8,5 @@ const app = new Hono();
 app.route("/api", createApiRoutes(createContainer()));
 app.use("/*", serveStatic({ root: "./public" }));
 
-const port = Number(process.env.PORT ?? 3000);
+const port = Number(process.env.PORT ?? 3002);
 serve({ fetch: app.fetch, port }, () => console.log(`Notes RAG chat on http://localhost:${port}`));

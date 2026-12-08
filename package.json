@@ -8,7 +8,8 @@
     "ingest": "tsx --env-file-if-exists=.env src/main/cli.ts ingest",
     "ask": "tsx --env-file-if-exists=.env src/main/cli.ts ask",
     "test": "vitest run",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "dev:offline": "export ANSWER_GENERATOR=extractive && tsx --env-file-if-exists=.env src/main/cli.ts ingest examples && tsx watch --env-file-if-exists=.env src/main/server.ts"
   },
   "license": "ISC",
   "type": "module",

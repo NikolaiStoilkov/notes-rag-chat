@@ -44,10 +44,20 @@ cp .env.example .env
 ant auth login   # or set ANTHROPIC_API_KEY in .env
 npm run ingest -- examples          # index the sample notes (downloads the ~90 MB model once)
 npm run ask -- "Can I deploy on Friday?"
-npm run dev                          # http://localhost:3000
+npm run dev                          # http://localhost:3002
 ```
 
 Requires Node.js 22.13+ (uses the built-in `node:sqlite`).
+
+## Offline mode (no API credits needed)
+
+```bash
+npm run dev:offline   # indexes ./examples, then serves http://localhost:3002
+```
+
+Retrieval is real (local embeddings + sqlite-vec); the answer step uses the **extractive** generator,
+which quotes the best-matching sentences with `[n]` citations instead of calling Claude. Set
+`ANSWER_GENERATOR=extractive` yourself to use it with `npm run dev`.
 
 ## API
 

@@ -33,3 +33,24 @@ describe("SqliteVecKnowledgeStore", () => {
     store.close();
   });
 });
+
+describe("ExtractiveAnswerGenerator", () => {
+  it("quotes the best-matching sentence with a valid citation", async () => {
+    const { ExtractiveAnswerGenerator } = await import("../src/adapters/outbound/extractive-answer-generator.js");
+    const res = await new ExtractiveAnswerGenerator(1).generate("When do we deploy to production?", [
+      { marker: 1, label: "a.md", text: "Coffee is free. We deploy to production every Tuesday and Thursday." },
+      { marker: 2, label: "b.md", text: "Lunch is at noon." },
+    ]);
+    expect(res).toEqual({
+      answerable: true,
+      answer: "We deploy to production every Tuesday and Thursday. [1]",
+      citations: [{ marker: 1, quote: "We deploy to production every Tuesday and Thursday." }],
+    });
+  });
+
+  it("reports unanswerable when nothing overlaps", async () => {
+    const { ExtractiveAnswerGenerator } = await import("../src/adapters/outbound/extractive-answer-generator.js");
+    const res = await new ExtractiveAnswerGenerator().generate("quantum chromodynamics?", [{ marker: 1, label: "a", text: "Lunch is at noon today." }]);
+    expect(res.answerable).toBe(false);
+  });
+});
