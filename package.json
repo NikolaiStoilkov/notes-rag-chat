@@ -1,0 +1,30 @@
+{
+  "name": "notes-rag-chat",
+  "version": "0.1.0",
+  "description": "Chat with your own Markdown/PDF notes using RAG with citations",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/main/server.ts",
+    "start": "tsx --env-file-if-exists=.env src/main/server.ts",
+    "ingest": "tsx --env-file-if-exists=.env src/main/cli.ts ingest",
+    "ask": "tsx --env-file-if-exists=.env src/main/cli.ts ask",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@hono/node-server": "^2.1.11",
+    "@huggingface/transformers": "^4.3.2",
+    "hono": "^5.0.0",
+    "sqlite-vec": "^0.1.9",
+    "unpdf": "^3.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}
