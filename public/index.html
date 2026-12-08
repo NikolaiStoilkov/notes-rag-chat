@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notes Chat</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <h1>Your notes</h1>
+    <label class="upload" id="dropzone">
+      <input id="file" type="file" accept=".md,.markdown,.txt,.pdf" multiple hidden />
+      <strong>Upload</strong> Markdown, text or PDF<br /><small>or drop files here</small>
+    </label>
+    <p id="upload-status" class="muted" role="status"></p>
+    <ul id="documents" class="documents"></ul>
+  </aside>
+
+  <main class="chat">
+    <div id="messages" class="messages" aria-live="polite">
+      <div class="empty">Ask anything about the files you uploaded. Answers cite the exact passages they come from.</div>
+    </div>
+    <form id="ask-form" class="composer">
+      <input id="question" autocomplete="off" placeholder="What did we decide about the database migration?" />
+      <button type="submit">Ask</button>
+    </form>
+  </main>
+
+  <dialog id="source-dialog">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h3 id="source-title"></h3>
+    <blockquote id="source-quote"></blockquote>
+    <p class="muted" id="source-meta"></p>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
