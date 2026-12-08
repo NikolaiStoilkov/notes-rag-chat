@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import Anthropic, { CredentialsError } from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { AnswerGenerationError } from "../../core/domain/errors.js";
@@ -61,6 +61,8 @@ export class ClaudeAnswerGenerator implements AnswerGenerator {
         ],
       });
     } catch (error) {
+      console.error("[ClaudeAnswerGenerator]", error);
+      if (error instanceof CredentialsError) throw new AnswerGenerationError("No Claude credentials found. Run `ant auth login` or set ANTHROPIC_API_KEY, then restart the server.", false);
       if (error instanceof Anthropic.RateLimitError) throw new AnswerGenerationError("Rate limited, try again shortly.");
       if (error instanceof Anthropic.AuthenticationError)
         throw new AnswerGenerationError("Claude credentials are missing or invalid.", false);
